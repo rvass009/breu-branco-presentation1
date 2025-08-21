@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apresentação - Breu-branco</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      background: linear-gradient(to right, #e0f2f1, #f0f4f7);
+      color: #333;
+    }
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 20px;
+      text-align: center;
+    }
+    h1 {
+      color: #2e7d32;
+      margin-bottom: 30px;
+    }
+    .slide {
+      display: none;
+      padding: 25px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+      transition: opacity 0.7s ease;
+      opacity: 0;
+    }
+    .slide.active {
+      display: block;
+      opacity: 1;
+    }
+    img {
+      max-width: 100%;
+      border-radius: 12px;
+      margin-top: 15px;
+    }
+    .controls {
+      margin-top: 20px;
+    }
+    button {
+      padding: 12px 20px;
+      margin: 5px;
+      border: none;
+      border-radius: 8px;
+      background: #2e7d32;
+      color: white;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #1b5e20;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Breu-branco da Amazônia</h1>
+
+    <div class="slide active">
+      <h2>Introdução</h2>
+      <p>O Breu-branco (<em>Protium heptaphyllum</em>) é uma árvore nativa da Amazônia. 
+         É conhecida por sua resina aromática e propriedades medicinais.</p>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/7/71/Protium_heptaphyllum.jpg" alt="Árvore Breu-branco">
+    </div>
+
+    <div class="slide">
+      <h2>Características</h2>
+      <p>Pode atingir até 20 metros de altura, com folhas verdes brilhantes. 
+         Produz uma resina branca e aromática, bastante utilizada pelas comunidades amazônicas.</p>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/3/3d/Protium_heptaphyllum_fruit.jpg" alt="Imagem do Breu-branco">
+    </div>
+
+    <div class="slide">
+      <h2>Usos Tradicionais</h2>
+      <p>A resina é usada como incenso natural, repelente de insetos, além de ter aplicações medicinais 
+         como anti-inflamatório e calmante.</p>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/1/1f/Protium_heptaphyllum_resin.jpg" alt="Resina do Breu-branco">
+    </div>
+
+    <div class="slide">
+      <h2>Importância Cultural</h2>
+      <p>O Breu-branco é valorizado em rituais culturais, além de ter papel ecológico 
+         na floresta amazônica, ajudando na preservação da biodiversidade.</p>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Protium_heptaphyllum_tree.jpg" alt="Breu-branco na floresta amazônica">
+    </div>
+
+    <div class="controls">
+      <button onclick="prevSlide()">⟵ Anterior</button>
+      <button onclick="nextSlide()">Próximo ⟶</button>
+    </div>
+  </div>
+
+  <script>
+    let current = 0;
+    const slides = document.querySelectorAll('.slide');
+
+    function showSlide(index) {
+      slides.forEach((s, i) => {
+        s.classList.remove('active');
+        if (i === index) s.classList.add('active');
+      });
+    }
+
+    function nextSlide() {
+      current = (current + 1) % slides.length;
+      showSlide(current);
+    }
+
+    function prevSlide() {
+      current = (current - 1 + slides.length) % slides.length;
+      showSlide(current);
+    }
+
+    // Navegação pelo teclado
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+    });
+
+    // Auto-play a cada 5 segundos
+    setInterval(nextSlide, 5000);
+  </script>
+</body>
+</html>
